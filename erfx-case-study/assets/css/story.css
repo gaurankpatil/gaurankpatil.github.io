@@ -1,0 +1,76 @@
+/* Portfolio narrative and eRFx component examples */
+#story .gp-section {padding:clamp(3rem,4.55vw,5rem) 0}
+#story .gp-section .section-heading{margin-bottom:clamp(1.6rem,2.5vw,2.5rem)}
+#story .gp-section h2{font-size:clamp(2rem,3.75vw,4rem);letter-spacing:-.042em;line-height:1.1;max-width:none;margin-bottom:0}
+#story .gp-section .section-heading>p:not(.eyebrow){line-height:1.6;color:#3a506b;max-width:82ch}
+#story .gp-section .eyebrow{margin-bottom:.84rem}
+#story #roles .role-notes .eyebrow{margin-bottom:.6rem}
+#story .gp-section button,#story .gp-section input,#story .gp-section summary,.gp-notes summary{scroll-margin-block:calc(var(--header-height) + var(--case-nav-height) + 1rem) 3rem}
+.gp-section [hidden]{display:none!important}
+.gp-brief{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.4rem,5vw,6.5rem);align-items:start}
+.gp-intro p:not(.eyebrow),.gp-scope>p,.gp-scope dd,.gp-tree li>span{color:#364e69;font-size:1rem;line-height:1.58;margin:0}
+.gp-intro p:not(.eyebrow){font-size:clamp(1.02rem,1.2vw,1.16rem);margin-top:1.1rem}
+.gp-intro .text-action{margin-top:.7rem}
+.gp-scope h3,.gp-tree h3,.gp-quote h3{margin:0;font-size:clamp(1.22rem,1.65vw,1.62rem);letter-spacing:-.025em;line-height:1.25}
+.gp-scope>p{margin:.75rem 0 1rem}
+.gp-scope dl,.gp-totals{margin:0}
+.gp-scope dl>div{position:relative;padding:.65rem 0 .72rem 1.55rem;border-top:1px solid #d5e1ef}
+.gp-scope dl>div:last-child{padding-bottom:0}
+.gp-scope dt{color:var(--ink);font-weight:700;font-size:1rem;line-height:1.4;margin-bottom:.16rem}
+.gp-scope dt:before{content:'';position:absolute;top:1.02rem;left:.1rem;height:.45rem;width:.73rem;border:solid #0067d2;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.gp-scope dd{font-size:.967rem}
+.gp-map{--wire:#93b6df;--step:1.45rem}
+.gp-root{background:#12325b;color:white;display:flex;align-items:center;gap:.72rem;padding:1rem 1.45rem;border-radius:.8rem;font-size:1.05rem;line-height:1.4;font-weight:650;width:fit-content;max-width:100%;margin:auto;position:relative}
+.gp-root .ic{color:#a9d2ff}
+.gp-root small{display:inline-block;color:#d2e5ff;font-weight:500;padding-left:.8rem;margin-left:.6rem;border-left:1px solid #5579a2;font-size:.9rem}
+.gp-root:after{position:absolute;content:'';top:100%;left:50%;height:var(--step);border-left:1.5px solid var(--wire)}
+.gp-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:calc(2 * var(--step));position:relative}
+.gp-branches:before{content:'';position:absolute;top:var(--step);left:25%;right:25%;height:var(--step);border:1.5px solid var(--wire);border-radius:.8rem .8rem 0 0;border-bottom:none}
+.gp-tree{margin:0 1.2rem;min-width:0}
+.gp-tree h3{background:#eff6ff;color:#0c4079;text-align:center;font-size:1.15rem;padding:.88rem;border:1px solid #bad4f1;border-radius:.7rem}
+.gp-tree ul{margin:0;padding:0 0 0 1.8rem;list-style:none}
+.gp-tree li{position:relative;padding:.62rem .45rem 0 1.8rem}
+.gp-tree li:before,.gp-tree li:after{content:'';position:absolute;top:0;left:0;width:1.25rem;height:calc(.62rem + 22px);border:1.5px solid var(--wire);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:.55rem}
+.gp-tree li:not(:last-child):after{border-radius:0;border-width:0 0 0 1.5px;height:100%}
+.gp-tree li>button{border:0;background:transparent;color:#005bb9;font-weight:650;padding:0;text-align:left;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.gp-tree li>button:hover{color:#00356c}
+.gp-tree li>span{display:block;margin-top:-.15rem}
+#story #workflow{border-top:1px solid var(--line)}
+#story .role-notes p:last-child{color:#354e68}
+.gp-quote-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
+@media(max-width:56rem){
+ .gp-brief,.gp-challenges{grid-template-columns:minmax(0,1fr)}
+ .gp-brief{gap:1.65rem}
+ .gp-tree{margin:0 .6rem}
+ .gp-tree ul{padding-left:1rem}
+}
+@media(max-width:42rem){
+ #story .gp-section{padding:2.55rem 0}
+ #story .gp-section .section-heading>p:not(.eyebrow),.gp-intro p:not(.eyebrow){font-size:1rem;line-height:1.54;margin-top:.85rem}
+ #story .gp-section h2{font-size:clamp(1.72rem,7.42vw,2.12rem);line-height:1.14}
+ .gp-example{font-size:.88rem;margin-top:1.34rem;padding-top:.92rem}
+ .gp-root{width:100%;padding:.85rem 1rem;font-size:.97rem}
+ .gp-root small{display:block;margin:.4rem 0 0;padding:0;border:0;font-size:.82rem}
+ .gp-root:after,.gp-branches:before{display:none}
+ .gp-branches{display:block;padding:0}
+ .gp-tree{margin:1.3rem 0 0}
+ .gp-tree h3{text-align:left;font-size:1.05rem;padding:.74rem 1rem}
+ .gp-tree li{padding-top:.33rem}
+ .gp-tree li:before{height:calc(.33rem + 22px)}
+ .gp-tree li>span{font-size:.96rem}
+ .gp-notes summary{padding-right:2.6rem}
+}
+@media print{
+ .gp-brief,.gp-branches,.gp-challenges{display:block}
+ .gp-section,.gp-tree,.gp-quote{break-inside:avoid}
+ .gp-root:after,.gp-branches:before,#reset-example{display:none}
+}
+/* Keep the section index and return control clear of form fields on small screens. */
+.gp-root{gap:0}
+.gp-root svg{margin-right:.72rem}
+.gp-quote-head{gap:0}
+.gp-quote-head>h3{margin-right:.9rem}
+#story #workflow .section-heading h2 span{display:inline-block;max-width:100%}
+@media(max-width:56rem){
+ #story #workflow .section-heading h2 span{display:inline}
+}

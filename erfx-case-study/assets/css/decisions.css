@@ -1,0 +1,143 @@
+/* Buyer and supplier design decisions */
+#story #decisions{padding:clamp(3rem,4.35vw,5rem) 0}
+#story #decisions .section-heading{margin-bottom:clamp(1.45rem,2.15vw,2.35rem)}
+#story #decisions .section-heading h2{max-width:none;font-size:clamp(2.08rem,3.75vw,4rem);letter-spacing:-.042em;line-height:1.1}
+#story #decisions .section-heading p:not(.eyebrow){max-width:79ch;line-height:1.56;color:#3a506b}
+#decisions-title span,#decisions .dd-copy h3 span{display:inline-block;max-width:100%}
+#decisions .dd-actions #stopRemoval{margin-left:1rem;padding-left:.12rem;padding-right:.12rem}
+#decisions .oc-d{--pad:clamp(1.4rem,2.4vw,2.5rem)}
+#decisions .oc-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(1.6rem,3.4vw,3.8rem);border-radius:var(--radius-lg)}
+#decisions article+article{margin-top:clamp(1.35rem,2.15vw,2rem)}
+#decisions .dd-copy h3{max-width:35ch;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.2;letter-spacing:-.032em}
+#decisions .dd-copy p:not(.oc-category){max-width:67ch;line-height:1.56;font-size:1rem;color:#344c68;margin:.8rem 0 0}
+#decisions .dd-copy .oc-category{font-size:.79rem;margin-bottom:.54rem;letter-spacing:.074em}
+.dd-trade{margin-top:1.12rem;padding-left:1rem;border-left:3px solid #8dbaf0}
+.dd-trade h4{font-size:.9rem;font-weight:700;line-height:1.3;letter-spacing:0;color:#0057ad;margin:0}
+#decisions .dd-copy .dd-trade p{margin-top:.26rem;font-size:.96rem;color:#294563;line-height:1.52}
+#decisions .dd-copy button{margin:.72rem 0 0;min-height:44px}
+#decisions button{scroll-margin-block:calc(var(--header-height) + var(--case-nav-height) + .75rem) 3.5rem}
+#decisions .oc-detail .proof{padding:clamp(1.06rem,1.8vw,1.85rem);border-radius:var(--radius-md)}
+#decisions .proof .mini{font-size:.765rem;letter-spacing:.069em;line-height:1.44;margin-bottom:.8rem;color:#275078}
+#decisions .switch{margin-bottom:.85rem;gap:5px;background:#dbeafa}
+#decisions .switch button{min-height:44px;color:#2c4967}
+#decisions .switch button[aria-pressed=true]{color:#004e9f;box-shadow:0 1px 5px rgba(10,54,115,.13),inset 0 -2px #0067d2}
+#decisions .proof .smallprint{margin-top:.86rem;line-height:1.5;font-size:.905rem}
+#decisions .paper{overflow:visible;border-radius:.68rem;border:1px solid #d2e1f0}
+#decisions table{width:100%;margin:0;border-collapse:collapse;line-height:1.41}
+#decisions table th,#decisions table td{font-size:.93rem;padding:.65rem .86rem;vertical-align:middle}
+#decisions table th{font-weight:650}
+#decisions table thead th{vertical-align:bottom;color:#304d69;font-size:.85rem}
+#decisions table tr>*{border-bottom:1px solid #dce6f1}
+#decisions .dd-roster caption{font-size:.92rem;padding:.78rem .92rem;text-align:left;color:#10365e;font-weight:650;line-height:1.5;border-bottom:1px solid #dce6f1}
+#decisions .dd-roster caption span{float:right;color:#435e79;font-weight:500}
+#decisions .dd-roster th{text-align:left}
+#decisions .dd-roster td{text-align:right}
+#decisions .dd-roster thead th:last-child{text-align:right}
+#decisions .dd-roster tr>*{padding:.47rem .95rem;font-size:.9rem}
+#decisions .dd-roster tbody th{font-weight:500}
+#decisions .dd-roster thead th{background:#f6f9fd;font-size:.83rem}
+#decisions .dd-roster .dd-day td{font-weight:650;color:#1c4979}
+#dd-layout .dd-return,#dd-layout.dd-removed .dd-day{display:none}
+#dd-layout.dd-removed .dd-return{display:list-item}
+#dd-layout.dd-preview .dd-day th,#dd-layout.dd-preview .dd-day td{background:#e4f1ff;color:#074d96}
+#dd-layout.dd-preview .dd-day th{box-shadow:inset 3px 0 var(--blue)}
+#decisions .count-foot{padding:.82rem .95rem .9rem;border:0;border-radius:0 0 .68rem .68rem}
+#decisions .count-foot p{font-size:.9rem;color:#2f4c6b}
+.dd-actions{display:flex;align-items:center;flex-wrap:wrap;row-gap:.32rem;margin-top:.74rem}
+#decisions .dd-actions button{margin:0;min-height:44px}
+.dd-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.dd-split>div{overflow-wrap:anywhere;background:#fff;border-radius:.68rem;border:1px solid #d2e1f0}
+.dd-split h4,.dd-split li{font-size:.9rem;padding:.65rem .85rem;line-height:1.4;margin:0;letter-spacing:0}
+.dd-split ul{list-style:none;margin:0;padding:0}
+.dd-split li{border-top:1px solid #dce6f1}
+#decisions .conversation dl div{padding:.88rem 1rem;line-height:1.5}
+#decisions .conversation dt{margin-bottom:.27rem;font-size:.875rem}
+#decisions .conversation dd{font-size:.98rem;color:#243e60}
+#decisions .bid-pair>div{padding:clamp(.8rem,1.3vw,1.3rem)}
+#decisions .bid-pair small{font-size:.81rem}
+#decisions .bid-pair span{font-size:.93rem}
+#decisions .quote-panel .cost-active>*{color:#074989;background:#e3f0ff}
+#decisions .quote-panel .cost-active th{box-shadow:inset 3px 0 #0067d2}
+#decisions .quote-panel th{white-space:normal}
+#decisions .quote-panel th small{display:block;font-size:.8rem;line-height:1.36;font-weight:500;color:#425c78}
+#decisions .quote-panel caption{padding:.75rem .86rem;color:#395570;font-size:.86rem;line-height:1.45}
+#decisions .quote-result{margin:.9rem 0 0;line-height:1.5;color:#0c427b;font-size:.98rem;font-weight:640}
+@media(max-width:71rem){
+ #decisions .quote-panel table tr>*{font-size:.875rem;padding:.65rem .48rem;letter-spacing:-.02em}
+ #decisions .switch button{padding:.5rem .25rem;font-size:.85rem}
+}
+@media(max-width:59rem){
+ #decisions .oc-detail{grid-template-columns:minmax(0,1fr);gap:1rem}
+ #decisions .oc-d{--pad:clamp(1.25rem,3.5vw,2.25rem)}
+ #decisions .dd-copy h3,#decisions .dd-copy p:not(.oc-category){max-width:none}
+ #decisions .oc-detail .proof{padding:1.3rem}
+ #decisions .quote-panel table tr>*{font-size:.96rem;padding:.76rem .95rem;letter-spacing:0}
+}
+@media(max-width:40rem){
+ #decisions-title span,#decisions .dd-copy h3 span{display:inline}
+ #decisions .dd-versions .switch span{display:block}
+ #story #decisions{padding:2.55rem 0}
+ #story #decisions .section-heading h2{font-size:clamp(1.73rem,7.38vw,2.12rem);line-height:1.15}
+ #story #decisions .section-heading p:not(.eyebrow){font-size:1rem;line-height:1.53;margin-top:.85rem}
+ #decisions .oc-detail{padding:1.25rem 1rem 1rem;border-radius:var(--radius-md);gap:.7rem}
+ #decisions .dd-copy .oc-category{font-size:.74rem}
+ #decisions .dd-copy h3{font-size:clamp(1.27rem,5.4vw,1.52rem);line-height:1.25;text-wrap:pretty}
+ #decisions .dd-copy p:not(.oc-category){font-size:.96rem;line-height:1.5;margin-top:.64rem}
+ #decisions .dd-trade{padding-left:.75rem;margin-top:.95rem}
+ #decisions .dd-copy .dd-trade p{margin-top:.24rem;font-size:.93rem}
+ #decisions .dd-copy button{margin-top:.5rem}
+ #decisions .oc-detail .proof{margin-left:-.45rem;margin-right:-.45rem;padding:1rem .76rem;border-radius:.65rem}
+ #decisions .proof .mini{font-size:.73rem;letter-spacing:.048em}
+ #decisions .switch{gap:3px}
+ #decisions .switch button{font-size:.815rem}
+ #decisions .dd-roster tr>*,#decisions .dd-roster caption,.dd-split h4,.dd-split li{font-size:.84rem;padding:.56rem .6rem}
+ .dd-split{gap:.45rem}
+ #decisions .dd-roster td{white-space:nowrap}
+ #decisions .count-foot{padding:.75rem .64rem}
+ #decisions .count-foot p,#decisions .proof .smallprint{font-size:.87rem}
+ #decisions .conversation dl div{padding:.86rem .8rem}
+ #decisions .conversation dt{font-size:.82rem}
+ #decisions .conversation dd{font-size:.93rem}
+ #decisions .bid-pair>div{padding:.72rem .48rem}
+ #decisions .bid-pair span{font-size:.815rem}
+ #decisions .bid-pair small{font-size:.75rem;padding:.22rem .35rem}
+ #decisions .quote-panel table tr>*{font-size:clamp(.81rem,3.45vw,.936rem);padding:.68rem .28rem;letter-spacing:-.025em}
+ #decisions .quote-panel caption{font-size:.82rem;padding:.64rem}
+ #decisions .quote-panel th small{font-size:.76rem}
+ #decisions .quote-result{font-size:.91rem}
+}
+@media(max-width:28rem){
+ #decisions .oc-detail .quote-panel{padding-left:.45rem;padding-right:.45rem}
+ #decisions .quote-panel .mini,#decisions .quote-result{padding-left:.33rem;padding-right:.33rem}
+ #decisions .quote-panel th:first-child{width:28%}
+}
+@media(max-width:23.5rem){
+ #decisions .oc-detail{padding:1.1rem .8rem .8rem}
+ #decisions .oc-detail .proof{padding:.88rem .66rem}
+ #decisions .oc-detail .quote-panel{padding-left:.24rem;padding-right:.24rem}
+ #decisions .dd-roster tr>*,#decisions .dd-roster caption,.dd-split h4,.dd-split li{padding:.53rem .4rem;font-size:.8rem}
+ #decisions .quote-panel table tr>*{font-size:.785rem;padding:.6rem .17rem}
+ #decisions .quote-panel th small{font-size:.74rem}
+ #decisions .bid-pair{grid-template-columns:1fr 1fr}
+ #decisions .bid-pair>div{padding:.6rem .35rem}
+ #decisions .bid-pair small{font-size:.73rem;padding:.15rem .21rem}
+ #decisions .bid-pair span{font-size:.775rem}
+ #decisions .dd-actions #stopRemoval{margin-left:.72rem}
+ #decisions .dd-actions .small-cta{padding-left:.52rem;padding-right:.52rem}
+}
+@media(max-width:21.5rem){
+ #decisions .oc-detail .quote-panel{padding-left:.6rem;padding-right:.6rem;margin-left:-.8rem;margin-right:-.8rem;border-radius:0}
+ #decisions .quote-panel .paper{margin-left:-.22rem;margin-right:-.22rem}
+ #decisions .quote-panel table tr>*{padding:.64rem .26rem;font-size:.8rem}
+ #decisions .quote-panel th:first-child{width:26%}
+}
+@media(forced-colors:active){
+ #decisions .switch [aria-pressed="true"],#dd-layout.dd-preview tr.dd-day{outline:2px solid Highlight;outline-offset:-2px}
+}
+@media print{
+ #story #decisions{padding:1rem 0}
+ #story #decisions .section-heading h2{font-size:1.8rem}
+ #decisions .oc-detail{border:none;padding:0}
+ #decisions .oc-detail .proof{margin:.7rem 0 0}
+ #decisions .dd-actions{display:none}
+}

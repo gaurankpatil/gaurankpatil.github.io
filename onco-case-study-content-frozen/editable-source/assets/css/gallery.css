@@ -1,0 +1,72 @@
+/* OncoCore media inside the existing oncology case study */
+.oc-demo-cta{display:inline-flex;align-items:center;justify-content:center;min-height:2.875rem;padding:.68rem 1.25rem;border-radius:var(--radius-sm);font-weight:700;font-size:.94rem;text-decoration:none;color:#fff;background:var(--color-primary)}
+.oc-demo-cta:hover{background:var(--color-primary-hover)}
+.oc-inline,.shots .inline{color:var(--color-primary);font-weight:700;text-underline-offset:.2em}
+.shots{min-width:0;max-width:100%;container-type:inline-size;container-name:case-image}
+.shots .openimg{appearance:none;display:block;position:relative;width:100%;padding:0;border:0;outline-offset:3px;background:transparent;font-size:inherit;cursor:zoom-in}
+.shots .openimg>img{display:block;width:100%;height:auto}
+.shots .openimg[data-device=M]{display:none}
+.shots .openimg::after{z-index:2}
+.shots .options{display:flex;align-items:center;flex-wrap:wrap;column-gap:1rem;margin-top:.7rem;border-bottom:1px solid var(--color-border)}
+.shots .options button,.shots .links button{cursor:pointer;color:var(--color-text-muted);background:transparent;border:0;font-size:var(--text-sm);font-weight:650;line-height:1.4;padding:.5rem 0;min-height:2.65rem;white-space:nowrap}
+.shots .options button{border-bottom:2px solid transparent}
+.shots .options button[aria-pressed=true]{border-bottom-color:var(--color-primary);color:var(--color-primary)}
+.shots .options button:hover,.shots .links button:hover{color:var(--color-primary-hover)}
+.shots .figfoot{margin-top:var(--space-3);font-size:var(--text-sm);line-height:1.55;color:var(--color-text-muted)}
+.shots .figfoot .caption{margin:0}
+.shots .links{display:flex;align-items:center;flex-wrap:wrap;column-gap:1rem;margin-top:.25rem}
+.shots .links button,.shots .links a{display:inline-flex;align-items:center;min-height:2.65rem;color:var(--color-primary);font-size:var(--text-sm);font-weight:650}
+.shots .links button:hover{text-decoration:underline}
+.shots .links a{margin-inline-start:auto}
+.shots .modalshot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:rgb(7 23 47 / 48%);overflow:hidden}
+.shots .modalshot[hidden],#prototypeView[hidden]{display:none!important}
+.shots .modalshot img{width:var(--mw);max-width:94%;max-height:94%;border:0;box-shadow:var(--shadow-md);border-radius:var(--radius-sm);object-fit:contain}
+.shots .openimg{border-radius:var(--radius-lg)}
+.shots .screen-frame .openimg{border-radius:calc(var(--radius-lg) - .5rem)}
+.decision-card .shots{width:100%;margin:0}
+.decision-card__visual{min-width:0}
+.oc-evaluation{margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--color-border)}
+.oc-evaluation summary{cursor:pointer;font-weight:700;color:var(--color-primary)}
+.oc-evaluation p{font-size:.95rem;color:var(--color-text-muted);margin:var(--space-3) 0 0}
+.oc-try{margin:var(--space-4) 0 0;font-size:.95rem}
+.oc-viewbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding-bottom:.6rem;color:var(--color-text-strong);font-size:.94rem}
+.oc-viewbar .oc-zoom-actions{display:flex;gap:1rem;align-items:center;flex-shrink:0}
+.oc-viewbar button{border:0;cursor:pointer;background:transparent;color:var(--color-primary);min-height:2.75rem;font-size:.94rem;padding:0;font-weight:700}
+#viewer{margin:auto}
+#viewer .image-dialog__surface{padding:.7rem 1.15rem 1.15rem}
+#pane{overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;max-height:calc(90vh - 5rem);background:var(--color-surface-alt);border-radius:var(--radius-sm)}
+#pane img{display:block;max-height:calc(90vh - 5rem);max-width:100%;width:auto;object-fit:contain;align-self:start;border-radius:0}
+#pane img.mobilepic{max-height:none}
+#pane img.popup{padding:1.25rem}
+#pane.enlarged img{max-width:none;max-height:none;width:max(1480px,130%);justify-self:start}
+#pane.enlarged img.mobilepic{width:640px}
+#pane.enlarged img.popup{width:720px;justify-self:center}
+body:has(#viewer[open]),html.show-demo{overflow:hidden}
+html.show-demo #story{display:none}
+#prototypeView{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:var(--color-surface-alt)}
+#prototypeView .demohead{display:flex;align-items:center;justify-content:space-between;min-height:2.875rem;background:var(--color-text-strong);padding:0 clamp(.8rem,3vw,2.5rem);color:white;font-size:var(--text-sm)}
+#prototypeView .demohead a{font-weight:700}
+#prototypeView iframe{display:block;width:100%;flex:1;min-height:0;border:0}
+@container case-image (max-width:27rem){.shots .options{column-gap:.8rem}.shots .links{column-gap:.75rem}.shots .links a{margin-inline-start:0}}
+@media(max-width:42rem){
+ .shots .openimg[data-device=D]{display:none}
+ .shots .openimg[data-device=M]{display:block;max-width:22rem;margin-inline:auto}
+ .shots .openimg[data-device=M]>img{width:100%;height:auto;max-height:min(39rem,70vh);object-fit:contain;object-position:top}
+ .shots .openimg[data-device=M]>img.tallshot{object-fit:cover}
+ .case-hero__visual.shots{margin-inline:auto;width:100%}
+ .shots .screen-frame{max-width:23.4rem;margin:auto}
+ .shots .options button,.shots .links a,.shots .links button{min-height:2.75rem}
+ #prototypeView .demohead span{display:none}
+ #viewer .image-dialog__surface{padding:.5rem .75rem .75rem}
+ .oc-viewbar{font-size:.86rem;line-height:1.35;gap:.5rem}
+ .oc-viewbar .oc-zoom-actions{gap:.8rem}
+ #pane.enlarged img.popup{justify-self:start}
+}
+@media print{.oc-demo-cta,.shots .options,.shots .links,.oc-try{display:none}.shots .openimg[data-device=M]{display:none}.shots .openimg[data-device=D]{display:block}}
+/* Maintain legibility within the original two-column decision cards. */
+@media(min-width:68.01rem){
+ .decision-card__visual .human-loop__step{padding-inline:var(--space-1)}
+ .decision-card__visual .human-loop__step strong{overflow-wrap:anywhere;hyphens:auto}
+}
+.shots .links a:focus-visible,.shots .options button:focus-visible,.shots .links button:focus-visible{outline-offset:-1px}
+@media(max-width:35rem){.shots .options{column-gap:.75rem}.shots .links{column-gap:.85rem}}

@@ -28,7 +28,9 @@
   },
   "url": "https://gaurankpatil.github.io/onco-case-study-content-frozen/ONCO.html"
 }</script>
-<style id="oc-media-style">@@include(assets/css/gallery.css)@@</style><noscript><style>.shots .links,.oc-try,.shots .options,.oc-demo-cta{display:none!important}</style></noscript><script>if(location.hash.split('/')[0]==='#prototype')document.documentElement.classList.add('show-demo');</script><style id="oc-page-layout">@@include(assets/css/page.css)@@</style><style id="oc-layout">@@include(assets/css/workflow-decisions.css)@@</style>
+<style id="oc-media-style">@@include(assets/css/gallery.css)@@</style><noscript><style>.shots .links,.oc-try,.shots .options,.oc-demo-cta{display:none!important}</style></noscript>
+<style id="oc-page-layout">@@include(assets/css/page.css)@@</style>
+<style id="oc-layout">@@include(assets/css/workflow-decisions.css)@@</style>
 </head>
 <body data-case-study-version="1.4" data-image-status="reconstructed">
   <div id="story"><a class="skip-link" href="#main-content">Skip to main content</a>

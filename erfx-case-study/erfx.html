@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eRFx · Designing a connected sourcing journey from request to supplier selection | Gaurank Patil</title>
+<meta name="description" content="I designed and built front-end interfaces that help buyers define what they need, suppliers quote for the same work and procurement teams compare complete offers.">
+<meta name="theme-color" content="#0067D2">
+<meta property="og:image" content="https://gaurankpatil.github.io/erfx-case-study/assets/images/erfx-cover.png">
+<meta property="og:image:alt" content="Buyer sourcing events on desktop and supplier invitations on mobile">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Designing a connected sourcing journey from request to supplier selection | Gaurank Patil">
+<meta property="og:description" content="I designed and built front-end interfaces that help buyers define what they need, suppliers quote for the same work and procurement teams compare complete offers.">
+<noscript><style>.js-only,.gallery,.zoom-action,.product-screen,.text-action{display:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/css/case-study.css">
+<link rel="stylesheet" href="assets/css/workflow.css">
+<link rel="stylesheet" href="assets/css/decisions.css">
+<link rel="stylesheet" href="assets/css/story.css">
+<link rel="stylesheet" href="assets/css/portfolio.css">
+<style id="prototype-link-styles">
+a[data-demo],a.try,a.wf-try,#tryZoom{font-family:inherit;display:inline-flex;align-items:center;cursor:pointer;touch-action:manipulation}
+#story .gp-tree li>a[data-demo]{border:0;background:transparent;color:#005bb8;font-size:1rem;font-weight:650;padding:0;text-align:left;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+#story .gp-tree li>a[data-demo]:hover{color:#00356c}
+.links a.try{background:transparent;border:0;border-bottom:2px solid transparent;min-height:43px;font-size:.875rem;font-weight:640;text-align:left;padding:.5rem 0}
+.links a.try:hover{color:#004d9d}
+#story .gp-section a[data-demo],#story #decisions a[data-demo]{scroll-margin-block:1rem}
+@media(max-width:40rem){.links a.try{font-size:.83rem}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-layer" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+<symbol id="i-handoff" viewBox="0 0 24 24"><path d="M3 7h18l-4-4m4 14H3l4 4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5Zm9 0v6h5M9 13h6m-6 4h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m12 6V3h-6m6 12v6h-6M3 15v6h6"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-figma" viewBox="0 0 24 24"><path d="M12 2H8.7a3.3 3.3 0 0 0 0 6.6h6.6a3.3 3.3 0 0 0 0-6.6H12v16.7a3.3 3.3 0 1 1-3.3-3.4H12M8.7 8.6a3.35 3.35 0 1 0 0 6.7"/><circle cx="15.3" cy="11.95" r="3.3"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 4V4a1 1 0 0 1 1-1ZM7 8h10M7 12h6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol></defs></svg>
+
+<div id="story">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="https://gaurankpatil.github.io/index.html" aria-label="Gaurank Patil home">
+        <span class="brand__mark" aria-hidden="true">GP</span>
+        <span class="brand__text">
+          <strong>Gaurank Patil</strong>
+          <span>Senior Product Designer</span>
+        </span>
+      </a>
+
+      
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation" data-primary-nav>
+        <a href="https://gaurankpatil.github.io/index.html">Home</a> 
+      </nav>
+    </div>
+  </header>
+
+  
+
+<main id="main-content" tabindex="-1">
+<section class="case-hero" id="overview" aria-labelledby="case-title">
+ <div class="container case-hero__grid">
+  <div class="case-hero__content">
+   <p class="eyebrow">Enterprise SaaS · Procurement</p>
+   <h1 id="case-title"><span>Designing a connected</span> <span>sourcing journey</span> <span>from request to</span> <span>supplier selection</span></h1>
+   <p class="case-hero__summary">I designed and built front-end interfaces that help buyers define what they need, suppliers quote for the same work and procurement teams compare complete offers.</p>
+   <ul class="case-hero__facts" aria-label="Project summary">
+    <li><svg class="ic" aria-hidden="true"><use href="#i-layer"></use></svg><span>eRFx procurement platform for the web</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span>Product Designer and Front-end Developer</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-code"></use></svg><span>Figma, HTML, CSS and JavaScript</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-handoff"></use></svg><span>Buyer and supplier workflows</span></li>
+   </ul>
+  </div>
+  <figure class="product-screen" data-screen="scope" aria-label="Buyer creating an eRFx event">
+ <div class="preview-canvas"><div class="preview-stage" style="--ratio:69.444444%" aria-hidden="true" inert></div>
+ <button type="button" class="zoom-action" aria-label="Enlarge Buyer creating an eRFx event" aria-haspopup="dialog"></button></div>
+ <figcaption><button class="full-size" type="button" aria-haspopup="dialog" aria-label="View Buyer creating an eRFx event at full size"><svg class="ic" aria-hidden="true"><use href="#i-expand"></use></svg>View full size</button>
+ <a class="text-action" data-demo="workspace" href="prototype.html?scene=workspace" target="_blank" rel="noopener" aria-label="Explore the prototype (opens in a new tab)">Explore the prototype<svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a></figcaption></figure>
+ </div></section><nav class="case-nav" aria-label="Case study sections"><div class="container case-nav__inner"><a href="#project" class="is-active" aria-current="location">Overview</a><a href="#problem">Problem</a><a href="#insights">Insights</a><a href="#roles">Users</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a><a href="#success">Success criteria</a><a href="#decisions">Decisions</a><a href="#development">Design to code</a></div></nav>
+<section id="project" class="section gp-section" aria-labelledby="project-title">
+ <div class="container">
+  <div class="gp-brief">
+   <div class="gp-intro">
+    <p class="eyebrow">Project overview</p>
+    <h2 id="project-title" style="max-width:13.3ch;text-wrap:balance">What is eRFx and how does it work?</h2>
+    <p>eRFx is a digital procurement platform that helps organisations manage the process of sourcing goods and services from suppliers.</p>
+    <p>It brings buyers and suppliers together in a shared workspace where buyers can define requirements, invite suppliers, manage clarifications, evaluate responses and compare proposals. Suppliers can review opportunities, ask questions, submit quotations and track their participation throughout the process.</p>
+    <p>The platform brings structure, visibility and consistency to a process that often involves multiple emails, spreadsheets and disconnected documents.</p>
+    <h3 style="margin:1.5rem 0 0;font-size:clamp(1.22rem,1.65vw,1.62rem);letter-spacing:-.025em;line-height:1.25">A simple example</h3>
+    <p>Imagine an organisation looking for an IT service provider. Using eRFx, the procurement team can invite multiple suppliers, share requirements, collect technical and commercial proposals, compare responses and recommend the most suitable supplier.</p>
+   </div>
+   <div class="gp-scope" id="scope">
+    <h3>Project scope and constraints</h3>
+    <p>My role as a Product Designer and Front-end Developer covered the end-to-end buyer and supplier experience, from creating sourcing requests and inviting suppliers to managing quotations, evaluating responses and recommending suppliers.</p>
+    <p>The design had to accommodate four key constraints.</p>
+    <dl>
+     <div><dt>Managing complex workflows</dt><dd>Both buyers and suppliers needed to complete multiple interconnected tasks while keeping track of their progress, pending activities and next steps.</dd></div>
+     <div><dt>Handling large volumes of information</dt><dd>The application needed to accommodate multiple sourcing events, suppliers, line items and quotations while making information easy to find, review and manage.</dd></div>
+     <div><dt>Maintaining confidentiality and access control</dt><dd>Buyers and suppliers shared information throughout the sourcing process. Internal estimates, evaluation details and competing quotations had to remain confidential.</dd></div>
+     <div><dt>Ensuring accuracy across time-sensitive activities</dt><dd>Pricing, taxation, evaluation criteria and submission deadlines required careful handling to minimise errors and support informed purchasing decisions.</dd></div>
+    </dl>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section gp-section section--alt " id="problem" aria-labelledby="problem-title"><div class="container"><div class="section-heading"><p class="eyebrow">Context and problem</p><h2 id="problem-title">Four challenges in a single sourcing request</h2>
+      <p>Greenhill Retail needs 24/7 database monitoring for its online store. Even this short brief leaves both sides with decisions to make.</p></div><div class="problem-layout"><div style="display:grid;gap:1.65rem;min-width:0"><div><p class="eyebrow" id="problem-buyer">Buyer · Greenhill Retail</p>
+<dl class="issues" aria-labelledby="problem-buyer"><div><dt>01</dt><dd><h3>Finding the right suppliers to invite</h3><p>Greenhill shortlists five providers from a directory of 40. Two only offer support during office hours. Inviting them could delay the search for overnight coverage.</p></dd></div><div><dt>02</dt><dd><h3>Knowing which request needs attention</h3><p>Two requests show “Bidding open”. One can wait. On the monitoring request, Riverline needs an answer from Greenhill before it can plan its staffing.</p></dd></div></dl></div><div><p class="eyebrow" id="problem-supplier">Supplier · Riverline IT</p>
+<dl class="issues" aria-labelledby="problem-supplier"><div><dt>03</dt><dd><h3>Clarifying what “24/7” covers</h3><p>If checkout fails at 2 a.m., the live store needs help. Do test systems need the same response? The answer changes how many people Riverline needs overnight.</p></dd></div><div><dt>04</dt><dd><h3>Keeping track of deadlines and revisions</h3><p>Minutes before the deadline, Riverline saves a revised proposal. If the team misses the final submission step, Greenhill will review the earlier version.</p></dd></div></dl></div></div><aside aria-label="Design challenges"><p class="eyebrow">Design challenges</p><div class="challenge-card"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg><div><h3>Better purchasing decisions</h3><p>How might we simplify a complex sourcing process so buyers can define their requirements, suppliers can respond with confidence, and organizations can make informed purchasing decisions?</p></div></div><div class="challenge-card"><svg class="ic" aria-hidden="true"><use href="#i-handoff"></use></svg><div><h3>A connected process</h3><p>How might we bring fragmented procurement activities into a single, connected experience that helps buyers and suppliers stay informed, coordinated and in control throughout the sourcing process?</p></div></div></aside></div></div></section>
+<section class="section gp-section ems-insights" id="insights" aria-labelledby="insights-title">
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">Research and insights</p>
+   <h2 id="insights-title">Understanding how buyers and suppliers make sourcing decisions</h2>
+  </div>
+  <div class="ems-insights__intro">
+   <div class="prose">
+    <p>I discussed the sourcing workflow with the product team. I also reviewed business requirements documents and explored how existing procurement applications handled requests and supplier responses.</p>
+    <p>I mapped how buyers and suppliers used Excel and email to manage requests, questions and revised quotes. At each step, I checked who needed to act next and which information they could rely on.</p>
+   </div>
+   <aside class="insight-callout" aria-label="Key insight">
+    <h3>A buyer can be waiting for a quote while the supplier is waiting <span style="white-space:nowrap">for an answer.</span></h3>
+   </aside>
+  </div>
+  <div class="evidence-grid" role="group" aria-label="Sourcing decisions and design responses">
+    <article class="evidence-card">
+      <span class="evidence-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg></span>
+      <h3 class="eyebrow evidence-card__source">Which request needs attention first?</h3>
+      <p class="finding">Status can hide a pending reply</p>
+      <p>Two requests can both show “Bidding open”. Only one has a supplier waiting for the buyer to reply.</p>
+      <div class="evidence-reply">
+        <p class="eyebrow">Design response</p>
+        <p class="evidence-card__response">Show open questions and bid counts alongside each request’s stage and deadline.</p>
+      </div>
+    </article>
+    <article class="evidence-card">
+      <span class="evidence-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg></span>
+      <h3 class="eyebrow evidence-card__source">Which suppliers offer 24/7 support?</h3>
+      <p class="finding">Support hours narrow the shortlist</p>
+      <p>In the monitoring example, two of the five shortlisted suppliers only offer weekday support.</p>
+      <div class="evidence-reply">
+        <p class="eyebrow">Design response</p>
+        <p class="evidence-card__response">Show support hours so buyers can check the shortlist before sending invitations.</p>
+      </div>
+    </article>
+    <article class="evidence-card">
+      <span class="evidence-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-msg"></use></svg></span>
+      <h3 class="eyebrow evidence-card__source">How does scope affect a supplier’s quote?</h3>
+      <p class="finding">Coverage affects staffing costs</p>
+      <p>Monitoring every system overnight can take more people than covering the live store alone.</p>
+      <div class="evidence-reply">
+        <p class="eyebrow">Design response</p>
+        <p class="evidence-card__response">Keep replies with the request so suppliers can check the scope while pricing.</p>
+      </div>
+    </article>
+    <article class="evidence-card">
+      <span class="evidence-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-handoff"></use></svg></span>
+      <h3 class="eyebrow evidence-card__source">Which version will the buyer see?</h3>
+      <p class="finding">A saved revision is still private</p>
+      <p>A supplier can save a revised rate while the buyer still sees the total from the previous submission.</p>
+      <div class="evidence-reply">
+        <p class="eyebrow">Design response</p>
+        <p class="evidence-card__response">Show which version the buyer can see until the supplier resubmits.</p>
+      </div>
+    </article>
+  </div>
+ </div>
+</section>
+<section id="roles" class="section section--alt gp-section" aria-labelledby="roles-title">
+ <div class="container">
+  <div class="section-heading"><p class="eyebrow">Understanding the users</p><h2 id="roles-title">One request, two different decisions</h2><p>The buyer has to explain a purchasing choice. The supplier has to stand behind a quote. I used the same request number in both workspaces so each person could return to the right conversation and act on it.</p></div>
+  <div class="walkthrough roles-grid">
+   <div class="role-notes">
+    <div><p class="eyebrow">Buyer · Greenhill Retail</p><h3>Which supplier can I recommend, and why?</h3>
+    <p>The buyer needs to find providers who cover nights, answer open questions and weigh the full cost against the support each supplier promises.</p></div>
+    <div><p class="eyebrow">Supplier · Riverline IT</p><h3>What am I committing to at this price?</h3>
+    <p>The supplier needs to confirm which systems require overnight support, price the work and check which version the buyer will see.</p></div>
+   </div>
+   <figure class="gallery" data-gallery="inbox bids" data-title="Buyer and supplier workspaces"></figure>
+  </div>
+ </div>
+</section>
+<section id="architecture" class="section gp-section" aria-labelledby="architecture-title">
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">Information architecture</p>
+   <h2 id="architecture-title">Where each side finds the work</h2>
+   <p>I grouped the buyer’s work by sourcing event. Suppliers start with an invitation and can return to their bids or questions directly. Select a destination to open it.</p>
+  </div>
+  <div class="gp-map" aria-label="Workspace navigation" role="group">
+   <div class="gp-root"><svg class="ic" aria-hidden="true"><use href="#i-layer"/></svg><span>Database performance monitoring <small>RFX-2026-032</small></span></div>
+   <div class="gp-branches">
+    <div class="gp-tree">
+     <h3>Buyer workspace</h3>
+     <ul>
+      <li><a data-demo="home" href="prototype.html?scene=home" target="_blank" rel="noopener" aria-label="Sourcing Events (opens in a new tab)">Sourcing Events</a><span>Review open requests, answer questions, compare bids and record a recommendation.</span></li>
+      <li><a data-demo="scope" href="prototype.html?scene=scope" target="_blank" rel="noopener" aria-label="Create eRFx (opens in a new tab)">Create eRFx</a><span>Link a purchase request, list items, set evaluation criteria, invite suppliers and review the event.</span></li>
+     </ul>
+    </div>
+    <div class="gp-tree">
+     <h3>Supplier workspace</h3>
+     <ul>
+      <li><a data-demo="inbox" href="prototype.html?scene=inbox" target="_blank" rel="noopener" aria-label="Invitations (opens in a new tab)">Invitations</a><span>Check requirements, deadlines and terms.</span></li>
+      <li><a data-demo="myBids" href="prototype.html?scene=myBids" target="_blank" rel="noopener" aria-label="My bids (opens in a new tab)">My bids</a><span>Resume a draft or revise a submitted offer.</span></li>
+      <li><a data-demo="myQuestions" href="prototype.html?scene=myQuestions" target="_blank" rel="noopener" aria-label="Questions (opens in a new tab)">Questions</a><span>Find open questions and read the buyer’s replies.</span></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="workflow" class="section section--alt" aria-labelledby="workflow-title">
+ <div class="container">
+  <div class="section-heading">
+   <p class="eyebrow">End-to-end workflow</p>
+   <h2 id="workflow-title">From a request to a <span>supplier recommendation</span></h2>
+   <p>Follow one request through six stages. Select a stage to see the screen that the buyer or supplier uses at that point.</p>
+  </div>
+  <div class="wf-story">
+   <ol class="wf-path" aria-label="Follow the monitoring request">
+    <li>
+     <button type="button" data-wf="scope" aria-pressed="true" aria-controls="wf-preview">
+      <span class="wf-number">1</span>
+      <span class="wf-who">Buyer <span>Greenhill Retail</span></span>
+      <span class="wf-title">Define the request</span>
+      <span class="wf-copy">Greenhill links its purchase request for 12 months of database monitoring and five days of setup.</span>
+     </button>
+    </li>
+    <li>
+     <button type="button" data-wf="choose" aria-pressed="false" aria-controls="wf-preview">
+      <span class="wf-number">2</span>
+      <span class="wf-who">Buyer <span>Greenhill Retail</span></span>
+      <span class="wf-title">Set criteria and invite suppliers</span>
+      <span class="wf-copy">Technical fit counts for 60% and price for 40%. Greenhill removes two weekday-only providers and publishes the request to the remaining three.</span>
+     </button>
+    </li>
+    <li>
+     <button type="button" data-wf="answer" aria-pressed="false" aria-controls="wf-preview">
+      <span class="wf-number">3</span>
+      <span class="wf-who">Supplier <span>Riverline IT</span></span>
+      <span class="wf-title">Clarify the coverage</span>
+      <span class="wf-copy">Riverline asks about overnight support. Greenhill confirms that the live store needs 24/7 cover and test systems need weekday support.</span>
+     </button>
+    </li>
+    <li>
+     <button type="button" data-wf="revision" aria-pressed="false" aria-controls="wf-preview">
+      <span class="wf-number">4</span>
+      <span class="wf-who">Supplier <span>Riverline IT</span></span>
+      <span class="wf-title">Price the work and submit</span>
+      <span class="wf-copy">Riverline submits its response, then revises its monthly rate from ₹1,83,000 to ₹1,75,000. The buyer sees the new rate only after resubmission.</span>
+     </button>
+    </li>
+    <li>
+     <button type="button" data-wf="heroBuyer" aria-pressed="false" aria-controls="wf-preview">
+      <span class="wf-number">5</span>
+      <span class="wf-who">Buyer <span>Greenhill Retail</span></span>
+      <span class="wf-title">Compare the submitted bids</span>
+      <span class="wf-copy">Two of the three suppliers submit bids. Greenhill checks their service commitments, technical scores and total prices, including setup and tax.</span>
+     </button>
+    </li>
+    <li>
+     <button type="button" data-wf="recommend" aria-pressed="false" aria-controls="wf-preview">
+      <span class="wf-number">6</span>
+      <span class="wf-who">Buyer <span>Greenhill Retail</span></span>
+      <span class="wf-title">Explain the recommendation</span>
+      <span class="wf-copy">Brightbridge charges less per month. Riverline offers an engineer on every shift and costs ₹22,337.40 less over the full year.</span>
+     </button>
+    </li>
+   </ol>
+   <figure id="wf-preview" class="wf-figure">
+    <div class="wf-tools">
+     <span class="wf-name" aria-live="polite" aria-atomic="true">Request details</span>
+     <div class="wf-devices" role="group" aria-label="Preview size">
+      <button type="button" data-wf-device="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-wf-device="mobile" aria-pressed="false">Mobile</button>
+     </div>
+    </div>
+    <div class="preview-canvas">
+     <div class="preview-stage" aria-hidden="true" inert></div>
+     <button type="button" class="zoom-action" aria-label="Enlarge request details" aria-haspopup="dialog"><span><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+    </div>
+    <figcaption>
+     <a class="text-action wf-try" href="prototype.html?scene=scope" target="_blank" rel="noopener" aria-label="Open the buyer’s draft (opens in a new tab)">Open the buyer’s draft</a>
+     <span>Each demo resets when you close it.</span>
+    </figcaption>
+   </figure>
+  </div>
+
+</div>
+</section>
+<section class="section gp-section  ems-metrics" id="success" aria-labelledby="success-title"><div class="container"><div class="section-heading"><p class="eyebrow">Success criteria</p><h2 id="success-title">What success should look like</h2><p>I defined five ways to assess whether buyers and suppliers can complete the work independently.</p></div><div class="ems-metrics__grid"><article class="ems-metric"><span class="ems-metric__icon"><svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg></span><h3>Find urgent work</h3><dl class="ems-metric__details"><div><dt>Goal</dt><dd>The buyer opens the event that needs a reply.</dd></div><div><dt>Measure</dt><dd>Time to find it and first choice accuracy.</dd></div></dl></article><article class="ems-metric"><span class="ems-metric__icon"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span><h3>Invite the right suppliers</h3><dl class="ems-metric__details"><div><dt>Goal</dt><dd>Filtering leaves the intended invitation list intact.</dd></div><div><dt>Measure</dt><dd>Correct invitation lists and accidental removals.</dd></div></dl></article><article class="ems-metric"><span class="ems-metric__icon"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg></span><h3>Complete the bid</h3><dl class="ems-metric__details"><div><dt>Goal</dt><dd>The supplier prices every item and answers each requirement.</dd></div><div><dt>Measure</dt><dd>Share of bids complete on the first attempt.</dd></div></dl></article><article class="ems-metric"><span class="ems-metric__icon"><svg class="ic" aria-hidden="true"><use href="#i-handoff"></use></svg></span><h3>Identify the current offer</h3><dl class="ems-metric__details"><div><dt>Goal</dt><dd>Both sides can identify the price the buyer sees.</dd></div><div><dt>Measure</dt><dd>Correct answers before and after resubmission.</dd></div></dl></article><article class="ems-metric"><span class="ems-metric__icon"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg></span><h3>Compare full costs</h3><dl class="ems-metric__details"><div><dt>Goal</dt><dd>The buyer accounts for setup, recurring costs and tax.</dd></div><div><dt>Measure</dt><dd>Share of comparisons using the correct full total.</dd></div></dl></article></div></div></section>
+<section class="section gp-section section--alt " id="decisions" aria-labelledby="decisions-title"><div class="container"><div class="section-heading"><p class="eyebrow">Design decisions and trade-offs</p><h2 id="decisions-title">Three decisions that shaped both workspaces</h2></div><div class="oc-d oc-d3"><article class="oc-detail" aria-labelledby="dd-1">
+   <div class="dd-copy"><p class="oc-category">01 &nbsp; / &nbsp; Prioritization</p><h3 id="dd-1">Start with work that needs attention</h3>
+   <p>Buyers often return to answer a question or check a deadline. I made Sourcing Events the starting page and placed the next action alongside each event’s stage.</p><div class="dd-trade"><h4>Trade-off</h4><p>A board makes it easier to see how work is spread across stages. A list makes it easier to compare individual deadlines, so I kept the board as a second view.</p></div><a class="text-action" data-demo="home" href="prototype.html?scene=home" target="_blank" rel="noopener" aria-label="Explore Sourcing Events (opens in a new tab)">Explore Sourcing Events<svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div><div class="proof example-modes"><p class="mini">Sourcing Events</p><div class="switch" role="group" aria-label="Compare ways to view events"><button data-mode="list" aria-pressed="true">List</button><button data-mode="board" aria-pressed="false">Board</button></div>
+<div id="list-sample" class="short-list"><div><b>Event</b><b>Stage</b><b>Update</b></div><div><span>Database monitoring</span><span>Bidding open</span><strong>1 open question</strong></div><div><span>Endpoint protection</span><span>Bidding open</span><strong>3 bids pending</strong></div><div><span>Network support</span><span>Under review</span><strong>4 bids to review</strong></div></div>
+<div id="board-sample" hidden><div><b>Live events</b><p>Database monitoring<small>1 open question</small></p><p>Endpoint protection<small>3 bids pending</small></p></div><div><b>Review &amp; approval</b><p>Network support<small>4 bids to review</small></p></div></div>
+<p class="smallprint" id="compare-layout" role="status">The list lines up outstanding tasks across different stages.</p></div></article><article class="oc-detail" aria-labelledby="dd-2">
+   <div class="dd-copy"><p class="oc-category">02 &nbsp; / &nbsp; Supplier selection</p><h3 id="dd-2">Keep selections visible across filters</h3>
+   <p>I used one table so buyers can check contact details and support hours together. The selection count stays visible even when a filter hides some of the chosen suppliers.</p><div class="dd-trade"><h4>Trade-off</h4><p>Two lists make the shortlist obvious. With one table, buyers need a quick way to review selected rows. They can preview a bulk removal and undo it.</p></div><a class="text-action" data-demo="choose" href="prototype.html?scene=choose" target="_blank" rel="noopener" aria-label="Try selecting suppliers (opens in a new tab)">Try selecting suppliers<svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div><div class="proof dd-invite" id="dd-layout">
+     <p class="mini">Directory &nbsp; / &nbsp; 40 providers</p>
+     <div class="switch" role="group" aria-label="Compare supplier selection layouts">
+      <button type="button" data-layout="split" aria-pressed="false" aria-controls="dd-lists">Split lists</button>
+      <button type="button" data-layout="single" aria-pressed="true" aria-controls="dd-table">Single table</button>
+     </div>
+     <div id="dd-lists" hidden>
+      <div class="dd-split">
+       <div><h4>Available (<span id="dd-available">35</span>)</h4>
+        <ul><li class="dd-return">Northlake Labs</li><li class="dd-return">Ashwood Solutions</li><li>Elevate Hosting</li><li>Meridian Solutions</li><li>Cedar Telecom</li><li>+ 32 more</li></ul>
+       </div>
+       <div><h4>Selected (<span id="dd-shortlist">5</span>)</h4>
+        <ul><li>Riverline IT</li><li>Brightbridge Systems</li><li>Millstone Tech</li><li class="dd-day">Northlake Labs</li><li class="dd-day">Ashwood Solutions</li></ul>
+       </div>
+      </div>
+      <p class="smallprint">The two lists show who’s selected, but leave less room to compare support hours. Switch to the single table to check coverage.</p>
+     </div>
+     <div id="dd-table" class="paper">
+      <table class="dd-roster">
+       <caption><strong id="nAll">5</strong> selected <span><strong id="nHere">2</strong> weekdays only</span></caption>
+       <thead><tr><th scope="col">Supplier</th><th scope="col">Support hours</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">Riverline IT</th><td>24/7</td></tr>
+        <tr><th scope="row">Brightbridge Systems</th><td>24/7</td></tr>
+        <tr><th scope="row">Millstone Tech</th><td>24/7</td></tr>
+        <tr class="dd-day"><th scope="row">Northlake Labs</th><td>Weekdays only</td></tr>
+        <tr class="dd-day"><th scope="row">Ashwood Solutions</th><td>Weekdays only</td></tr>
+       </tbody>
+      </table>
+      <div class="count-foot js-only">
+       <p id="nExplanation" role="status" aria-atomic="true">Preview which two suppliers would come off the invitation list.</p>
+       <div class="dd-actions"><button type="button" class="small-cta" id="tryRemoval" aria-describedby="nExplanation">Preview removal</button><button type="button" id="stopRemoval" class="text-action" hidden>Cancel</button></div>
+      </div>
+     </div>
+    </div>
+</article><article class="oc-detail" aria-labelledby="dd-3">
+   <div class="dd-copy"><p class="oc-category">03 &nbsp; / &nbsp; Bid revisions</p><h3 id="dd-3">Let suppliers decide when a new price takes effect</h3>
+   <p>Suppliers can save an unfinished revision while the previous offer remains valid. I showed the version and submission status on both sides so buyers know which price to compare.</p><div class="dd-trade"><h4>Trade-off</h4><p>Resubmitting adds a step. It also gives the supplier a final chance to check the revised total before the buyer sees it.</p></div><a class="text-action" data-demo="revision" href="prototype.html?scene=revision" target="_blank" rel="noopener" aria-label="Open a saved revision (opens in a new tab)">Open a saved revision<svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div><div class="proof dd-versions">
+     <p class="mini">Riverline IT &nbsp; / &nbsp; Full bid</p>
+     <div class="switch" role="group" aria-label="Compare bid versions">
+      <button type="button" data-bid="first" aria-pressed="false">Submitted <span>v1</span></button>
+      <button type="button" data-bid="edit" aria-pressed="true">Editing</button>
+      <button type="button" data-bid="last" aria-pressed="false">Submitted <span>v2</span></button>
+     </div>
+     <div class="bid-pair" aria-live="polite" aria-atomic="true">
+      <div><span>Supplier sees</span><b id="suppAmount">₹26,66,800</b><small id="suppLabel">Saved revision</small></div>
+      <div><span>Buyer sees</span><b id="buyerAmount">₹27,80,080</b><small id="buyerLabel">Submitted v1</small></div>
+     </div>
+     <p class="smallprint">Each total includes 12 months of monitoring, five days of setup at ₹32,000 per day and 18% tax.</p>
+    </div>
+</article></div></div></section>
+<section class="section ems-delivery" id="development" aria-labelledby="fe-title"><div class="container"><div class="ems-delivery__heading"><p class="eyebrow">Design to code</p><h2 id="fe-title">From design to implementation</h2><p class="ems-delivery__summary">My role covered both product design and front-end development. I carried the interaction details from Figma into the buyer and supplier interfaces.</p></div><div class="ems-delivery__panel"><ol class="ems-delivery__steps" role="list" aria-label="Front-end development steps"><li class="ems-delivery__step"><div class="ems-delivery__meta" aria-hidden="true"><span class="ems-delivery__icon"><svg class="ic" aria-hidden="true"><use href="#i-figma"></use></svg></span><span class="ems-delivery__number">01</span></div><h3 class="ems-delivery__title">Figma design</h3><p class="ems-delivery__description">I defined the layouts, reusable controls and their states across both workspaces.</p></li><li class="ems-delivery__step"><div class="ems-delivery__meta" aria-hidden="true"><span class="ems-delivery__icon"><svg class="ic" aria-hidden="true"><use href="#i-code"></use></svg></span><span class="ems-delivery__number">02</span></div><h3 class="ems-delivery__title">Front-end development</h3><p class="ems-delivery__description">I used HTML and CSS to build the forms, tables and responsive page layouts.</p></li><li class="ems-delivery__step"><div class="ems-delivery__meta" aria-hidden="true"><span class="ems-delivery__icon"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="ems-delivery__number">03</span></div><h3 class="ems-delivery__title">Interaction review</h3><p class="ems-delivery__description">I checked form validation, draft behavior and bid calculations against the designs.</p></li></ol></div></div></section><nav class="project-navigation" aria-label="Project navigation">
+  <div class="container project-navigation__inner">
+    <a class="project-navigation__link" href="https://gaurankpatil.github.io/index.html#work"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg><span><small>Back to</small><strong>All projects</strong></span></a>
+    <a class="project-navigation__link project-navigation__link--next" href="https://gaurankpatil.github.io/travel-expense-case-study/ems.html"><span><small>Next project</small><strong>Travel &amp; Expense Approval Dashboard</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+  </div>
+</nav>
+</main>
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="brand brand--footer" href="https://gaurankpatil.github.io/index.html" aria-label="Gaurank Patil home">
+          <span class="brand__mark" aria-hidden="true">GP</span>
+          <span class="brand__text">
+            <strong>Gaurank Patil</strong>
+            <span>Senior Product Designer</span>
+          </span>
+        </a>
+        <p>Designing clear, scalable experiences for complex products.</p>
+      </div>
+
+      <div class="site-footer__contact" id="contact">
+        <p class="eyebrow">Get in touch</p>
+        <a href="mailto:pgaurank@gmail.com">pgaurank@gmail.com</a>
+      </div>
+
+      <p class="site-footer__copyright">© <span data-current-year></span> Gaurank Patil</p>
+    </div>
+  </footer>
+<a href="#main-content" class="to-top js-only" hidden aria-label="Back to top"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-top"></use></svg></a>
+</div>
+<dialog id="demo" aria-labelledby="demo-title">
+<div class="toolbar"><div><b id="demo-title">eRFx workspace</b></div><button data-close="demo" autofocus>Close prototype</button></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewer-label">
+<div class="toolbar"><b id="viewer-label">Product detail</b><div class="controls"><button aria-label="Zoom out" id="less">−</button><button id="fitZoom" title="Fit to window">Fit</button><button aria-label="Zoom in" id="more">+</button><button data-close="viewer" autofocus>Close</button></div></div>
+<div id="viewport" tabindex="0" aria-label="Enlarged preview. Use arrow keys to pan."><div id="sheet"></div></div>
+<div class="viewer-foot"><span id="zoomLevel" aria-live="polite"></span><a class="text-action" id="tryZoom" href="prototype.html?scene=home" target="_blank" rel="noopener" aria-label="Try this view (opens in a new tab)">Try this view</a></div>
+</dialog>
+<script src="assets/js/prototype-data.js?v=20270101-direct-prototype"></script>
+<script src="assets/js/case-study.js?v=20270101-direct-prototype"></script>
+<script src="assets/js/workflow.js?v=20270101-direct-prototype"></script>
+</body>
+</html>

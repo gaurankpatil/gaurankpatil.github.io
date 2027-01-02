@@ -42,6 +42,14 @@ function replaceFrame(target,scene,preview=true){
 // Match the desktop and mobile frames in eRFx Workspaces. Scale the entire frame together.
 const sizes={desktop:[1440,1000],mobile:[390,844]};
 const galleries=[];
+function prototypeURL(scene){
+ if(!Object.prototype.hasOwnProperty.call(scenes,scene))scene='home';
+ return 'prototype.html?scene='+encodeURIComponent(scene);
+}
+function setPrototypeLink(link,scene){
+ link.href=prototypeURL(scene);link.target='_blank';link.rel='noopener';
+ link.setAttribute('aria-label',link.textContent.trim()+' (opens in a new tab)');
+}
 function scaleGallery(g){
  const k=g.stage.clientWidth/g.w;
  if(g.fr)g.fr.style.transform='scale('+k+')'
@@ -63,6 +71,7 @@ function updateGallery(g,force=false){
  g.devices.forEach(b=>pressed(b,b.dataset.device===g.device));
  if(g.note)g.note.innerHTML='<b>'+name+'</b>'+info;
  g.caption.textContent=info;
+ if(g.el)setPrototypeLink(g.el.querySelector('.try'),g.scene);
  if(force||g.fr)renderFrame(g)
 }
 const lazy='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -71,7 +80,7 @@ const lazy='IntersectionObserver' in window?new IntersectionObserver(entries=>{
 $$('[data-gallery]').forEach(el=>{
  const views=el.dataset.gallery.split(' '),title=el.dataset.title;
  const tabs=views.map(v=>'<button data-view="'+v+'">'+scenes[v][0]+'</button>').join('');
- el.innerHTML='<div class="preview-canvas"><div class="preview-stage" inert aria-hidden="true"></div><button class="zoom-action" type="button"><span><svg class="ic" aria-hidden="true"><use href="#i-expand"></use></svg></span></button></div><figcaption><div class="options" aria-label="'+title+' views" role="group">'+tabs+'</div><div class="links"><div class="device" role="group" aria-label="Preview size"><button data-device="desktop">Desktop</button><button data-device="mobile">Mobile</button></div><button class="try">Try this view</button></div><p class="screen-note" aria-live="polite"></p></figcaption>';
+ el.innerHTML='<div class="preview-canvas"><div class="preview-stage" inert aria-hidden="true"></div><button class="zoom-action" type="button"><span><svg class="ic" aria-hidden="true"><use href="#i-expand"></use></svg></span></button></div><figcaption><div class="options" aria-label="'+title+' views" role="group">'+tabs+'</div><div class="links"><div class="device" role="group" aria-label="Preview size"><button data-device="desktop">Desktop</button><button data-device="mobile">Mobile</button></div><a class="try" href="prototype.html?scene=home" target="_blank" rel="noopener">Try this view</a></div><p class="screen-note" aria-live="polite"></p></figcaption>';
  const child=q=>el.querySelector(q);
  const g={el,scene:views[0],title,canvas:child('.preview-canvas'),stage:child('.preview-stage'),zoom:child('.zoom-action'),devices:[...el.querySelectorAll('[data-device]')],options:[...el.querySelectorAll('[data-view]')],caption:child('.screen-note'),note:byId(el.dataset.note||'none')};
  if(g.note)g.caption.hidden=true;
@@ -82,7 +91,7 @@ $$('[data-gallery]').forEach(el=>{
   if(Math.abs(diff)>2){const html=document.documentElement;html.style.scrollBehavior='auto';window.scrollBy(0,diff);html.style.scrollBehavior=''}
  });
  g.zoom.onclick=()=>openViewer(g);
- child('.try').onclick=e=>openDemo(g.scene,e.currentTarget);
+ setPrototypeLink(child('.try'),g.scene);
  g.el.setAttribute('aria-label',title);galleries.push(g);updateGallery(g,!lazy);if(lazy)lazy.observe(el)
 });
 const demo=byId('demo'),viewer=byId('viewer'),port=byId('viewport'),sheet=byId('sheet');
@@ -92,9 +101,9 @@ function pop(d,origin){
  d.querySelector('[data-close]').focus({preventScroll:true});
 }
 function openDemo(scene,origin){
- demo.appendChild(frameFor(scene,false));pop(demo,origin)
+ const link=document.createElement('a');setPrototypeLink(link,scene);link.click()
 }
-$$('[data-demo]').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo,b));
+$$('[data-demo]').forEach(link=>setPrototypeLink(link,link.dataset.demo));
 $$('[data-close]').forEach(b=>b.onclick=()=>byId(b.dataset.close).close());
 [viewer,demo].forEach(d=>{
  d.addEventListener('close',()=>{
@@ -128,14 +137,14 @@ function resizeView(level=0){
  }
 }
 function openViewer(g){
- byId('tryZoom').hidden=false;zoomGallery=g;byId('viewer-label').textContent=scenes[g.scene][0];
+ byId('tryZoom').hidden=false;setPrototypeLink(byId('tryZoom'),g.scene);zoomGallery=g;byId('viewer-label').textContent=scenes[g.scene][0];
  const fr=replaceFrame(sheet,g.scene);fr.width=g.w;fr.height=g.h;
  pop(viewer,g.zoom);resizeView();port.scrollTo(0,0);
 }
 byId('more').onclick=()=>resizeView(zoom*1.35);
 byId('less').onclick=()=>resizeView(zoom/1.35);
 byId('fitZoom').onclick=()=>resizeView();
-byId('tryZoom').onclick=()=>{const g=zoomGallery;viewer.close();openDemo(g.scene,g.zoom)};
+byId('tryZoom').onclick=()=>viewer.close();
 let pan;
 port.onpointerdown=e=>{if(e.pointerType==='mouse'&&zoom>fit){pan=[e.clientX,e.clientY,port.scrollLeft,port.scrollTop];port.setPointerCapture(e.pointerId);port.style.cursor='grabbing'}};
 port.onpointermove=e=>{if(pan){port.scrollTo(pan[2]+pan[0]-e.clientX,pan[3]+pan[1]-e.clientY)}};
@@ -215,8 +224,8 @@ switcher('mode',mode=>{
  byId('list-sample').hidden=board;
  byId('board-sample').hidden=!board;
  byId('compare-layout').textContent=board?'The board groups related stages so buyers can see where work is building up.':'The list lines up outstanding tasks across different stages.';
- const btn=$('#dd-1').parentNode.querySelector('button');
- btn.onclick=()=>openDemo(board?'board':'home',btn)
+ const link=$('#dd-1').parentNode.querySelector('[data-demo]');
+ setPrototypeLink(link,board?'board':'home')
 });
 navRow.addEventListener('keydown',event=>{
  if(event.altKey||event.ctrlKey||event.metaKey)return;

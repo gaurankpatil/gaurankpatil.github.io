@@ -36,7 +36,7 @@
    else{el.removeAttribute('aria-expanded');pressed(el,active)}
   });
   if(!closing){
-   name.textContent=title;launch.textContent=action;
+   name.textContent=title;launch.textContent=action;setPrototypeLink(launch,scene);
    g.scene=scene;g.device=mobile?'mobile':'desktop';
    devices.forEach(d=>pressed(d,d.dataset.wfDevice===g.device));
    g.zoom.setAttribute('aria-label','Enlarge '+title.toLowerCase()+' on '+g.device);
@@ -67,7 +67,6 @@
  });
  devices.forEach(d=>d.addEventListener('click',()=>{selectedDevice=d.dataset.wfDevice;show(current)}));
  g.zoom.addEventListener('click',()=>openViewer({...g}));
- launch.addEventListener('click',()=>openDemo(g.scene,launch));
  [narrow,phone].forEach(query=>{if(query.addEventListener)query.addEventListener('change',()=>show(current));else query.addListener(()=>show(current))});
  window.addEventListener('resize',resize);
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(g.canvas);
